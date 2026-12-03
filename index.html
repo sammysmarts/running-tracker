@@ -725,7 +725,6 @@
 
   <main class="container">
 
-    <!-- Streak Command Banner -->
     <div class="streak-banner">
       <div class="streak-meta">
         <div class="streak-badge">🔥 Unbroken Daily Running Streak</div>
@@ -742,7 +741,6 @@
       </div>
     </div>
 
-    <!-- Week Navigation -->
     <div class="week-nav-bar">
       <button class="nav-btn" onclick="shiftWeek(-1)">&lt;</button>
       <div>
@@ -755,7 +753,6 @@
       </div>
     </div>
 
-    <!-- Weekly Stats Bar -->
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-title">Weekly Mileage</div>
@@ -775,12 +772,10 @@
       </div>
     </div>
 
-    <!-- Days List -->
     <div class="days-list" id="daysList"></div>
 
   </main>
 
-  <!-- Edit Plan Modal -->
   <div class="modal-overlay" id="editModal">
     <div class="modal">
       <div class="modal-header">
@@ -816,4 +811,545 @@
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label"
+          <label class="form-label">Deck / Biomechanical Cues</label>
+          <input type="text" class="form-input" id="editRunCues">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Full Run Protocol &amp; Segments</label>
+          <textarea class="form-textarea" id="editRunFull"></textarea>
+        </div>
+
+        <h4 style="color:#a78bfa; font-size:0.85rem; text-transform:uppercase; margin-16px 0 8px;">Calisthenics &amp; Strength</h4>
+        <div class="form-group">
+          <label class="form-label">Routine Description</label>
+          <input type="text" class="form-input" id="editCalisTitle" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Push-up Rep Target</label>
+            <input type="number" class="form-input" id="editCalisReps" value="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Focus / Notes</label>
+            <input type="text" class="form-input" id="editCalisNotes">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Full Calisthenics Protocol</label>
+          <textarea class="form-textarea" id="editCalisFull"></textarea>
+        </div>
+
+        <div style="margin-top:14px; display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" id="propagateFuture">
+          <label for="propagateFuture" style="font-size:0.8rem; color:var(--text-muted); cursor:pointer;">
+            Apply as new default template for future uncustomized weeks
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_TEMPLATE = [
+      {
+        day: "Monday",
+        run: {
+          title: "Aerobic Base Baseline",
+          dist: 6.0,
+          incline: "Setting 1 (1.0%)",
+          speed: "6.4 – 6.8 mph",
+          hr: "121–136 bpm (Z2)",
+          cues: "Middle third of 53″ deck; compact arm pendulum",
+          details: "• Miles 0.0–1.5: 6.4–6.6 mph (9:22–9:05/mi) | 121–126 bpm warm-up/settle.\\n• Miles 1.5–4.5: 6.6–6.8 mph (9:05–8:49/mi) | 126–132 bpm aerobic lock-in.\\n• Miles 4.5–6.0: 6.6–6.8 mph | < 134 bpm steady flush (drop to 6.4 if drifting)."
+        },
+        calis: {
+          title: "Core & Scapular Stability",
+          reps: 0,
+          notes: "Dead bugs 3x10, Hollow holds 3x30s, Y-T-W",
+          details: "• Dead Bugs: 3 sets x 10 reps per side (keep lumbar spine flat to floor).\\n• Hollow Body Holds: 3 sets x 30s (pointed toes, tight glutes/quads).\\n• Prone Y-T-W Scapular Holds: 2 rounds x 15s per letter."
+        }
+      },
+      {
+        day: "Tuesday",
+        run: {
+          title: "Treadmill Cruise Intervals",
+          dist: 6.5,
+          incline: "Setting 1 (1.0%)",
+          speed: "7.6 – 8.0 mph (work)",
+          hr: "Capped < 152 bpm",
+          cues: "3x1.0 mi cruise reps with 0.5 mi easy recoveries",
+          details: "• Miles 0.0–1.5: 6.4–6.8 mph warm-up (121–128 bpm).\\n• Rep 1: 1.0 mi @ 7.6–8.0 mph (145–152 bpm cap) + 0.5 mi recovery @ 5.8–6.2 mph (<125 bpm).\\n• Rep 2: 1.0 mi @ 7.6–8.0 mph (145–152 bpm cap) + 0.5 mi recovery @ 5.8–6.2 mph (<125 bpm).\\n• Rep 3: 1.0 mi @ 7.6–8.0 mph (145–152 bpm cap) + 1.0 mi cool-down @ 5.6–6.0 mph (<122 bpm)."
+        },
+        calis: {
+          title: "Push-Up Volume Ladder",
+          reps: 50,
+          notes: "Ascending/Descending: 2-4-6-8-10-8-6-4-2 reps",
+          details: "• Protocol: 2 -> 4 -> 6 -> 8 -> 10 -> 8 -> 6 -> 4 -> 2 reps (50 total).\\n• Rest: 30s rest between rungs 2-6; 45-60s rest after 8 & 10; 30-45s rest on descent.\\n• Form: Elbows 45°, chest touches deck/floor, full scapular protraction push at top."
+        }
+      },
+      {
+        day: "Wednesday",
+        run: {
+          title: "Aerobic Base & Active Flush",
+          dist: 6.0,
+          incline: "Setting 1 (1.0%)",
+          speed: "6.2 – 6.8 mph",
+          hr: "121–132 bpm (Z2)",
+          cues: "Flushing legs post-intervals; stay loose on belt",
+          details: "• Miles 0.0–1.5: 6.2–6.5 mph (9:40–9:14/mi) | 121–126 bpm shakeout.\\n• Miles 1.5–5.0: 6.6–6.8 mph (9:05–8:49/mi) | 126–132 bpm smooth rhythm.\\n• Miles 5.0–6.0: 6.0–6.4 mph | < 125 bpm active cool-down."
+        },
+        calis: {
+          title: "Passive Recovery & Mobility",
+          reps: 0,
+          notes: "Full rest on pressing; light hip openers",
+          details: "• Push-ups: 0 reps (full rest for chest/triceps).\\n• World's Greatest Stretch: 5 slow reps/side to open hip flexors.\\n• Dead bugs: 2 sets x 10 reps/side (light abdominal activation)."
+        }
+      },
+      {
+        day: "Thursday",
+        run: {
+          title: "Aerobic Base Progression",
+          dist: 6.0,
+          incline: "Setting 1 (1.0%)",
+          speed: "6.4 – 7.2 mph",
+          hr: "126–136 bpm (Z2)",
+          cues: "Progressive speed build; avoid crowding console",
+          details: "• Miles 0.0–1.5: 6.4–6.6 mph (9:22–9:05/mi) | 121–126 bpm.\\n• Miles 1.5–4.5: 6.8–7.0 mph (8:49–8:34/mi) | 126–132 bpm progression.\\n• Miles 4.5–6.0: 7.0–7.2 mph (8:34–8:20/mi) | Capped strictly under 136 bpm."
+        },
+        calis: {
+          title: "Core Anti-Extension Holds",
+          reps: 0,
+          notes: "Plank holds, side bridges, hollow body holds",
+          details: "• Dead Bugs: 3 sets x 10 reps/side.\\n• Forearm Planks: 3 sets x 45s (posterior pelvic tilt, active glutes).\\n• Side Bridges: 3 sets x 30s/side.\\n• Prone Y-T-W Scapular Holds: 2 rounds x 15s."
+        }
+      },
+      {
+        day: "Friday",
+        run: {
+          title: "Aerobic Progression Base",
+          dist: 6.0,
+          incline: "Setting 1 (1.0%)",
+          speed: "6.4 – 7.2 mph",
+          hr: "121–136 bpm (Z2)",
+          cues: "Center footstrike on middle third; smooth cadence",
+          details: "• Miles 0.0–1.5: 6.4–6.6 mph | 121–126 bpm settle.\\n• Miles 1.5–4.5: 6.8–7.0 mph | 126–132 bpm steady cruise.\\n• Miles 4.5–6.0: 7.0–7.2 mph | Build speed smoothly under 136 bpm."
+        },
+        calis: {
+          title: "Push-Up Density EMOM",
+          reps: 60,
+          notes: "10-minute EMOM: 6 reps at top of each minute",
+          details: "• Clock: 10 minutes total.\\n• Routine: 6 reps at the top of every minute (:00), rest for remainder of minute (:45 rest).\\n• Total Volume: 60 strict, clean push-up reps."
+        }
+      },
+      {
+        day: "Saturday",
+        run: {
+          title: "Aerobic Long Run",
+          dist: 10.0,
+          incline: "Setting 1 (1.0%)",
+          speed: "6.8 – 7.4 mph",
+          hr: "121–136 bpm (Z2)",
+          cues: "Continuous time under tension; fingertips hovering off console",
+          details: "• Miles 0.0–2.0: 6.6–6.8 mph (9:05–8:49/mi) | 121–128 bpm warm-up.\\n• Miles 2.0–8.0: 7.0–7.2 mph (8:34–8:20/mi) | 128–134 bpm steady cruising pocket.\\n• Miles 8.0–10.0: 7.2–7.4 mph (8:20–8:06/mi) | Hold smooth stride; monitor cardiac drift < 136 bpm."
+        },
+        calis: {
+          title: "Passive Recovery",
+          reps: 0,
+          notes: "Full upper body rest after long run",
+          details: "• Full rest on calisthenics and push-ups.\\n• Focus entirely on post-run nutrition, hydration, and lower body flushing."
+        }
+      },
+      {
+        day: "Sunday",
+        run: {
+          title: "Aerobic Recovery Flush",
+          dist: 6.0,
+          incline: "Setting 1 (1.0%)",
+          speed: "5.8 – 6.4 mph",
+          hr: "< 125 bpm (Z1/Z2)",
+          cues: "Strict active recovery; clear cardiac stress",
+          details: "• Miles 0.0–1.0: 5.8 mph (10:20/mi) | Easy shakeout.\\n• Miles 1.0–5.0: 6.0–6.2 mph (10:00–9:40/mi) | Hold pulse strictly under 125 bpm.\\n• Miles 5.0–6.0: 5.6–5.8 mph | Cool-down glide to close out the 46.5-mile week."
+        },
+        calis: {
+          title: "Full Rest Day",
+          reps: 0,
+          notes: "Zero calisthenics stress",
+          details: "• Zero push-up or core volume.\\n• Rest and reset for the upcoming microcycle."
+        }
+      }
+    ];
+
+    let currentWeekOffset = 0;
+    let appState = {
+      baseStreakDays: 5500,
+      streakStartDate: "2011-12-01",
+      customPlans: {},
+      logs: {}
+    };
+
+    function init() {
+      const saved = localStorage.getItem("sammy_training_tracker_state");
+      if (saved) {
+        try {
+          appState = Object.assign(appState, JSON.parse(saved));
+        } catch (e) {
+          console.error(e);
+        }
+      }
+      render();
+    }
+
+    function saveState() {
+      localStorage.setItem("sammy_training_tracker_state", JSON.stringify(appState));
+    }
+
+    function getMonday(d) {
+      d = new Date(d);
+      const day = d.getDay();
+      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+      d.setDate(diff);
+      d.setHours(0,0,0,0);
+      return d;
+    }
+
+    function getWeekKey(offset) {
+      const now = new Date();
+      const monday = getMonday(now);
+      monday.setDate(monday.getDate() + (offset * 7));
+      return monday.toISOString().split("T")[0];
+    }
+
+    function shiftWeek(dir) {
+      currentWeekOffset += dir;
+      render();
+    }
+
+    function jumpToCurrentWeek() {
+      currentWeekOffset = 0;
+      render();
+    }
+
+    function getWeekData(weekKey) {
+      if (!appState.customPlans[weekKey]) {
+        appState.customPlans[weekKey] = JSON.parse(JSON.stringify(DEFAULT_TEMPLATE));
+      }
+      if (!appState.logs[weekKey]) {
+        appState.logs[weekKey] = [
+          { runDone: false, calisDone: false },
+          { runDone: false, calisDone: false },
+          { runDone: false, calisDone: false },
+          { runDone: false, calisDone: false },
+          { runDone: false, calisDone: false },
+          { runDone: false, calisDone: false },
+          { runDone: false, calisDone: false }
+        ];
+      }
+      return {
+        plan: appState.customPlans[weekKey],
+        logs: appState.logs[weekKey]
+      };
+    }
+
+    function toggleDetails(idx) {
+      const el = document.getElementById("details-" + idx);
+      const btn = document.getElementById("btn-toggle-" + idx);
+      if (!el) return;
+      const isOpen = el.classList.contains("open");
+      if (isOpen) {
+        el.classList.remove("open");
+        btn.innerHTML = "▼ View Details";
+      } else {
+        el.classList.add("open");
+        btn.innerHTML = "▲ Hide Details";
+      }
+    }
+
+    function render() {
+      const weekKey = getWeekKey(currentWeekOffset);
+      const mondayDate = new Date(weekKey + "T00:00:00");
+      const sundayDate = new Date(mondayDate);
+      sundayDate.setDate(sundayDate.getDate() + 6);
+
+      const options = { month: "short", day: "numeric" };
+      document.getElementById("weekRangeLabel").textContent = 
+        "Week of " + mondayDate.toLocaleDateString(undefined, options) + " – " + sundayDate.toLocaleDateString(undefined, options) + ", " + sundayDate.getFullYear();
+      document.getElementById("weekSubLabel").textContent = currentWeekOffset === 0 ? "Current Training Week" : (currentWeekOffset > 0 ? (currentWeekOffset + " Weeks Ahead") : (Math.abs(currentWeekOffset) + " Weeks Ago"));
+
+      const { plan, logs } = getWeekData(weekKey);
+
+      let totalPlannedMiles = 0;
+      let totalCompletedMiles = 0;
+      let runsCompleted = 0;
+      let calisCompleted = 0;
+      let totalPushupPlanned = 0;
+      let pushupCompleted = 0;
+
+      plan.forEach((item, idx) => {
+        const d = Number(item.run.dist) || 0;
+        const p = Number(item.calis.reps) || 0;
+        totalPlannedMiles += d;
+        totalPushupPlanned += p;
+        if (logs[idx].runDone) {
+          totalCompletedMiles += d;
+          runsCompleted++;
+        }
+        if (logs[idx].calisDone) {
+          calisCompleted++;
+          pushupCompleted += p;
+        }
+      });
+
+      document.getElementById("statWeeklyMileage").innerHTML = totalCompletedMiles.toFixed(1) + " / " + totalPlannedMiles.toFixed(1) + " <span style='font-size:0.8rem;color:var(--text-muted);font-weight:500;'>mi</span>";
+      document.getElementById("statRunsCompleted").textContent = runsCompleted + " / 7";
+      document.getElementById("statCalisCompleted").textContent = calisCompleted + " / 7";
+      document.getElementById("statPushupVol").innerHTML = pushupCompleted + " / " + totalPushupPlanned + " <span style='font-size:0.8rem;color:var(--text-muted);font-weight:500;'>reps</span>";
+
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const startRef = new Date(appState.streakStartDate);
+      const diffTime = Math.abs(today - startRef);
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      const totalStreak = (appState.baseStreakDays || 5500) + diffDays;
+      document.getElementById("streakDaysDisplay").textContent = totalStreak;
+
+      const currentDayIdx = (today.getDay() + 6) % 7;
+      const currentWeekKey = getWeekKey(0);
+      const todayLogs = appState.logs[currentWeekKey];
+      const todayRunDone = todayLogs && todayLogs[currentDayIdx] ? todayLogs[currentDayIdx].runDone : false;
+
+      const badge = document.getElementById("todayStreakBadge");
+      if (todayRunDone) {
+        badge.className = "streak-status-pill done";
+        badge.innerHTML = "✓ Today's Run Completed &amp; Streak Secured";
+      } else {
+        badge.className = "streak-status-pill pending";
+        badge.innerHTML = "● Today's 6.0 mi minimum: Pending";
+      }
+
+      const daysContainer = document.getElementById("daysList");
+      daysContainer.innerHTML = "";
+
+      plan.forEach((item, idx) => {
+        const dayDate = new Date(mondayDate);
+        dayDate.setDate(dayDate.getDate() + idx);
+        const isToday = currentWeekOffset === 0 && idx === currentDayIdx;
+        const log = logs[idx];
+        const isDone = log.runDone && (item.calis.reps === 0 || log.calisDone);
+
+        const card = document.createElement("div");
+        card.className = "day-card " + (isToday ? "today" : "") + " " + (isDone ? "day-completed" : "");
+
+        card.innerHTML = `
+          <div class="day-header">
+            <div class="day-title-wrap">
+              <span class="day-name">${item.day}</span>
+              <span class="day-date">${dayDate.toLocaleDateString(undefined, { month: "numeric", day: "numeric" })}</span>
+              ${isToday ? '<span class="today-tag">Today</span>' : ''}
+            </div>
+            <button class="btn-link" onclick="openEditModal(${idx})">Edit Plan</button>
+          </div>
+          <div class="day-body">
+            <div class="workout-box">
+              <div>
+                <div class="box-header">
+                  <span class="box-type">Treadmill Run</span>
+                  <span style="font-weight:700; font-family:var(--font-mono);">${item.run.dist} mi</span>
+                </div>
+                <div class="box-title">${item.run.title}</div>
+                <div class="box-metrics">
+                  <span class="badge-metric">${item.run.incline}</span>
+                  <span class="badge-metric">${item.run.speed}</span>
+                  <span class="badge-metric">${item.run.hr}</span>
+                </div>
+              </div>
+              <div class="check-action" onclick="toggleCheck(${idx}, 'run')">
+                <div class="custom-checkbox ${log.runDone ? 'checked' : ''}">
+                  ${log.runDone ? '✓' : ''}
+                </div>
+                <span class="check-label">${log.runDone ? 'Completed' : 'Mark Run Complete'}</span>
+              </div>
+            </div>
+
+            <div class="workout-box">
+              <div>
+                <div class="box-header">
+                  <span class="box-type calis">Calisthenics</span>
+                  ${item.calis.reps > 0 ? `<span style="font-weight:700; font-family:var(--font-mono);">${item.calis.reps} reps</span>` : ''}
+                </div>
+                <div class="box-title">${item.calis.title}</div>
+                <div class="box-metrics">
+                  <span class="badge-metric" style="color:#d8b4fe;">${item.calis.notes}</span>
+                </div>
+              </div>
+              <div class="check-action" onclick="toggleCheck(${idx}, 'calis')">
+                <div class="custom-checkbox ${log.calisDone ? 'checked' : ''}">
+                  ${log.calisDone ? '✓' : ''}
+                </div>
+                <span class="check-label">${log.calisDone ? 'Completed' : (item.calis.reps === 0 ? 'Acknowledge Rest / Mobility' : 'Mark Push-Ups Complete')}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-details" id="details-${idx}">
+            <div class="details-grid">
+              <div class="details-col">
+                <div class="details-heading"><span>🏃‍♂️</span> Detailed Run Protocol</div>
+                <div class="details-content">${item.run.details || 'No detailed segments added.'}</div>
+              </div>
+              <div class="details-col">
+                <div class="details-heading calis"><span>💪</span> Calisthenics &amp; Strength Protocol</div>
+                <div class="details-content">${item.calis.details || 'No detailed calisthenics protocol added.'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-footer">
+            <span class="deck-cues"><strong>Deck Cues:</strong> ${item.run.cues}</span>
+            <div class="day-actions">
+              <button class="btn-link btn-toggle-details" id="btn-toggle-${idx}" onclick="toggleDetails(${idx})">▼ View Details</button>
+              <button class="btn-link" onclick="copyStravaTable(${idx})">📋 Strava Markdown</button>
+            </div>
+          </div>
+        `;
+        daysContainer.appendChild(card);
+      });
+    }
+
+    function toggleCheck(idx, type) {
+      const weekKey = getWeekKey(currentWeekOffset);
+      const { logs } = getWeekData(weekKey);
+      if (type === "run") {
+        logs[idx].runDone = !logs[idx].runDone;
+      } else {
+        logs[idx].calisDone = !logs[idx].calisDone;
+      }
+      saveState();
+      render();
+    }
+
+    function openEditModal(dayIdx) {
+      const weekKey = getWeekKey(currentWeekOffset);
+      const { plan } = getWeekData(weekKey);
+      const item = plan[dayIdx];
+
+      document.getElementById("editDayIndex").value = dayIdx;
+      document.getElementById("modalDayTitle").textContent = "Edit Plan: " + item.day;
+      document.getElementById("editRunTitle").value = item.run.title;
+      document.getElementById("editRunDist").value = item.run.dist;
+      document.getElementById("editRunIncline").value = item.run.incline;
+      document.getElementById("editRunPace").value = item.run.speed;
+      document.getElementById("editRunHR").value = item.run.hr;
+      document.getElementById("editRunCues").value = item.run.cues;
+      document.getElementById("editRunFull").value = item.run.details || "";
+
+      document.getElementById("editCalisTitle").value = item.calis.title;
+      document.getElementById("editCalisReps").value = item.calis.reps;
+      document.getElementById("editCalisNotes").value = item.calis.notes;
+      document.getElementById("editCalisFull").value = item.calis.details || "";
+
+      document.getElementById("propagateFuture").checked = false;
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").classList.remove("open");
+    }
+
+    function saveDayPlan(e) {
+      e.preventDefault();
+      const dayIdx = parseInt(document.getElementById("editDayIndex").value, 10);
+      const weekKey = getWeekKey(currentWeekOffset);
+      const { plan } = getWeekData(weekKey);
+
+      plan[dayIdx] = {
+        day: plan[dayIdx].day,
+        run: {
+          title: document.getElementById("editRunTitle").value,
+          dist: parseFloat(document.getElementById("editRunDist").value) || 0,
+          incline: document.getElementById("editRunIncline").value,
+          speed: document.getElementById("editRunPace").value,
+          hr: document.getElementById("editRunHR").value,
+          cues: document.getElementById("editRunCues").value,
+          details: document.getElementById("editRunFull").value
+        },
+        calis: {
+          title: document.getElementById("editCalisTitle").value,
+          reps: parseInt(document.getElementById("editCalisReps").value, 10) || 0,
+          notes: document.getElementById("editCalisNotes").value,
+          details: document.getElementById("editCalisFull").value
+        }
+      };
+
+      if (document.getElementById("propagateFuture").checked) {
+        DEFAULT_TEMPLATE[dayIdx] = JSON.parse(JSON.stringify(plan[dayIdx]));
+      }
+
+      saveState();
+      closeEditModal();
+      render();
+    }
+
+    function copyStravaTable(dayIdx) {
+      const weekKey = getWeekKey(currentWeekOffset);
+      const { plan } = getWeekData(weekKey);
+      const item = plan[dayIdx];
+
+      const text = "| Workout | " + item.run.title + " |\\n| Distance | " + item.run.dist + " mi |\\n| Incline | " + item.run.incline + " |\\n| Speed/Pace | " + item.run.speed + " |\\n| Target HR | " + item.run.hr + " |\\n| Focus Cues | " + item.run.cues + " |";
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Copied Strava Markdown table for " + item.day + "!");
+      });
+    }
+
+    function calibrateStreakPrompt() {
+      const val = prompt("Enter your baseline streak count in days:", appState.baseStreakDays);
+      if (val !== null) {
+        const num = parseInt(val, 10);
+        if (!isNaN(num)) {
+          appState.baseStreakDays = num;
+          appState.streakStartDate = new Date().toISOString().split("T")[0];
+          saveState();
+          render();
+        }
+      }
+    }
+
+    function exportBackup() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const downloadAnchor = document.createElement("a");
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "training_tracker_backup_" + new Date().toISOString().split("T")[0] + ".json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && typeof parsed === "object") {
+            appState = Object.assign(appState, parsed);
+            saveState();
+            render();
+            alert("Backup successfully restored!");
+          }
+        } catch (err) {
+          alert("Invalid backup file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
