@@ -99,7 +99,6 @@
       gap: 18px;
     }
 
-    /* Weekly Focus & Overview Strip (Replaces 15-Year Counter) */
     .weekly-focus-strip {
       background: linear-gradient(135deg, #131d31, #0f172a);
       border: 1px solid var(--surface-border);
@@ -145,7 +144,6 @@
       color: #fff; margin-top: 2px;
     }
 
-    /* Active Today HUD Card */
     .today-hud {
       background: linear-gradient(180deg, #152238 0%, #0d1524 100%);
       border: 2px solid var(--primary);
@@ -227,7 +225,6 @@
       font-weight: 700;
     }
 
-    /* Structured Exercises Checklist */
     .exercise-item-list {
       display: flex;
       flex-direction: column;
@@ -269,7 +266,6 @@
       line-height: 1.4;
     }
 
-    /* Pacing / Segment Table in Card */
     .run-segments-compact {
       width: 100%;
       border-collapse: collapse;
@@ -291,7 +287,6 @@
     }
     .run-segments-compact tr:last-child td { border-bottom: none; }
 
-    /* Week Nav */
     .week-nav-bar {
       display: flex;
       align-items: center;
@@ -315,7 +310,6 @@
     .week-label { font-weight: 700; font-size: 1rem; text-align: center; }
     .week-sublabel { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; text-align: center; }
 
-    /* Days List */
     .days-list { display: flex; flex-direction: column; gap: 12px; }
     .day-card {
       background: var(--surface);
@@ -395,7 +389,6 @@
     .btn-link:hover { background: var(--surface-elevated); text-decoration: underline; }
     .btn-toggle-details { color: var(--accent); font-weight: 700; }
 
-    /* Expandable Protocol Drawer */
     .day-details {
       display: none;
       background: #090e18;
@@ -430,20 +423,6 @@
       font-size: 0.82rem; color: #fed7aa; line-height: 1.45;
     }
 
-    /* Modal */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px); z-index: 100; display: none;
-      align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal {
-      background: var(--surface); border: 1px solid var(--surface-border);
-      border-radius: var(--radius-lg); max-width: 600px; width: 100%;
-      max-height: 90vh; overflow-y: auto; padding: 22px;
-      display: flex; flex-direction: column; gap: 16px;
-    }
-
     @media (max-width: 768px) {
       .weekly-focus-strip { grid-template-columns: 1fr; }
       .focus-metrics-row { justify-content: flex-start; }
@@ -473,7 +452,6 @@
 
   <main class="container">
 
-    <!-- Focused Week & Day Banner (Clean replacement for 15-yr counter) -->
     <div class="weekly-focus-strip">
       <div class="focus-meta">
         <div class="focus-badge">📅 Current Microcycle Focus</div>
@@ -496,10 +474,8 @@
       </div>
     </div>
 
-    <!-- Live "Today's Prescription" HUD (Top of Screen) -->
     <section id="todayHudSection"></section>
 
-    <!-- Week Navigation -->
     <div class="week-nav-bar">
       <button class="nav-btn" onclick="shiftWeek(-1)">&lt;</button>
       <div>
@@ -512,13 +488,11 @@
       </div>
     </div>
 
-    <!-- Days Schedule List -->
     <div class="days-list" id="daysList"></div>
 
   </main>
 
   <script>
-    // Incremented schema version to clear old cache and populate new day-to-day plan
     const WORKOUTS_SCHEMA_VERSION = 6;
 
     const DEFAULT_TEMPLATE = [
@@ -574,590 +548,4 @@
           reps: 50,
           notes: "2-4-6-8-10-8-6-4-2 reps (50 total reps)",
           exercises: [
-            { name: "Ascending Rungs (2, 4, 6 reps)", volume: "3 sets (12 reps)", cue: "30s rest between rungs; elbows tucked 45°, strict chest touch" },
-            { name: "Apex Rungs (8, 10 reps)", volume: "2 sets (18 reps)", cue: "45-60s rest; lock out fully with active scapular protraction" },
-            { name: "Descending Rungs (8, 6, 4, 2 reps)", volume: "4 sets (20 reps)", cue: "30s rest between rungs; maintain solid plank, zero lumbar sag" }
-          ]
-        }
-      },
-      {
-        day: "Wednesday",
-        run: {
-          title: "Aerobic Base & Active Flush",
-          dist: 6.0,
-          incline: "Setting 1 (1.0%)",
-          speed: "6.2 – 6.8 mph",
-          hr: "121–132 bpm (Low Z2)",
-          cues: "Flushing legs post-intervals; stay loose on belt, soft footstrike",
-          hrRule: "Low Zone 2 Ceiling: 132 bpm maximum. This is an active flush designed to clear metabolic residue from Tuesday's cruise intervals. If HR crosses 132 bpm, ease speed back to 6.2–6.4 mph.",
-          segments: [
-            { split: "0.0 – 1.5 mi", speed: "6.2 – 6.5 mph", hr: "121 – 125 bpm", note: "Gentle shakeout; evaluate leg stiffness and relax calves" },
-            { split: "1.5 – 5.0 mi", speed: "6.6 – 6.8 mph", hr: "125 – 132 bpm", note: "Smooth rhythm; keep cadence light and conversational" },
-            { split: "5.0 – 6.0 mi", speed: "6.0 – 6.4 mph", hr: "< 125 bpm", note: "Gentle cool-down flush to complete 6.0 miles cleanly" }
-          ]
-        },
-        calis: {
-          title: "Passive Recovery & Mobility",
-          reps: 0,
-          notes: "Full rest on pressing; light hip openers",
-          exercises: [
-            { name: "Upper-Body Rest", volume: "0 push-ups", cue: "Deliberate rest for chest, anterior delts, and triceps" },
-            { name: "World's Greatest Stretch", volume: "2 sets x 5 reps/side", cue: "Lunge forward, elbow to instep, open thoracic spine with rotation" },
-            { name: "Half-Kneeling Psoas Release", volume: "2 sets x 45s/side", cue: "Posterior pelvic tilt with glute squeeze to open anterior hip" }
-          ]
-        }
-      },
-      {
-        day: "Thursday",
-        run: {
-          title: "Aerobic Base Progression",
-          dist: 6.0,
-          incline: "Setting 1 (1.0%)",
-          speed: "6.4 – 7.2 mph",
-          hr: "126–136 bpm (Z2)",
-          cues: "Progressive speed build; avoid crowding console, stay tall",
-          hrRule: "Zone 2 Strict Cap: 136 bpm. Progression is strictly dictated by heart rate, not speed. You only advance the speed dial if HR remains below 136 bpm.",
-          segments: [
-            { split: "0.0 – 1.5 mi", speed: "6.4 – 6.6 mph", hr: "121 – 126 bpm", note: "Initial aerobic warm-up; check posture and relaxed shoulders" },
-            { split: "1.5 – 4.5 mi", speed: "6.8 – 7.0 mph", hr: "126 – 132 bpm", note: "Mid-run progression pocket; lock in a tall, upright spine" },
-            { split: "4.5 – 6.0 mi", speed: "7.0 – 7.2 mph", hr: "132 – 136 bpm max", note: "Controlled pace build; hold strictly under 136 bpm cap" }
-          ]
-        },
-        calis: {
-          title: "Core Anti-Extension Holds",
-          reps: 0,
-          notes: "Plank holds, side bridges, hollow body holds",
-          exercises: [
-            { name: "Dead Bugs", volume: "3 sets x 10 reps/side", cue: "Slow, deliberate movement; lumbar glued flat to the floor" },
-            { name: "Forearm Planks", volume: "3 sets x 45 sec", cue: "Posterior pelvic tilt, active glutes, pull elbows toward toes" },
-            { name: "Side Bridges", volume: "3 sets x 30 sec/side", cue: "Elbow stacked directly under shoulder; straight hip line" },
-            { name: "Prone Y-T-W Scapular Holds", volume: "2 rounds x 15s per letter", cue: "Thumbs to ceiling; activate lower and mid traps" }
-          ]
-        }
-      },
-      {
-        day: "Friday",
-        run: {
-          title: "Aerobic Base Cruise",
-          dist: 6.0,
-          incline: "Setting 1 (1.0%)",
-          speed: "6.4 – 7.2 mph",
-          hr: "121–136 bpm (Z2)",
-          cues: "Center footstrike on middle third; smooth cadence",
-          hrRule: "Pre-Long Run Reserve: 136 bpm ceiling. Save physiological glycogen reserves for tomorrow's 10-miler. If pulse elevates above 134, maintain steady speed.",
-          segments: [
-            { split: "0.0 – 1.5 mi", speed: "6.4 – 6.6 mph", hr: "121 – 126 bpm", note: "Settle onto deck center; soft footfall" },
-            { split: "1.5 – 4.5 mi", speed: "6.8 – 7.0 mph", hr: "126 – 132 bpm", note: "Steady state cruising; relaxed shoulders" },
-            { split: "4.5 – 6.0 mi", speed: "7.0 – 7.2 mph", hr: "< 136 bpm", note: "Smooth cadence finish; maintain clean running economy" }
-          ]
-        },
-        calis: {
-          title: "Push-Up Density EMOM",
-          reps: 60,
-          notes: "10-minute EMOM: 6 reps at top of each minute",
-          exercises: [
-            { name: "Push-Up Density EMOM", volume: "10 rounds x 6 reps", cue: "Execute 6 crisp reps at :00 of every minute; rest for remaining ~45s of minute" },
-            { name: "Form Standard", volume: "60 total reps", cue: "Chest to floor, zero sagging, full hollow body alignment on every rep" }
-          ]
-        }
-      },
-      {
-        day: "Saturday",
-        run: {
-          title: "Aerobic Long Run",
-          dist: 10.0,
-          incline: "Setting 1 (1.0%)",
-          speed: "6.8 – 7.4 mph",
-          hr: "121–136 bpm (Z2)",
-          cues: "Continuous time under tension; fingertips hovering off console",
-          hrRule: "Cardiac Drift Management: Target 128–134 bpm through mile 8. Strict ceiling of 136 bpm. As cardiac drift sets in over the final 2 miles, reduce speed to prevent drifting into Zone 3.",
-          segments: [
-            { split: "0.0 – 2.0 mi", speed: "6.6 – 6.8 mph", hr: "121 – 128 bpm", note: "Warm-up phase; establish fluid cadence and hydration" },
-            { split: "2.0 – 5.0 mi", speed: "7.0 – 7.2 mph", hr: "128 – 132 bpm", note: "Aerobic cruising pocket; efficient breathing cycle" },
-            { split: "5.0 – 8.0 mi", speed: "7.0 – 7.2 mph", hr: "130 – 134 bpm", note: "Time-under-tension focus; monitor for early drift" },
-            { split: "8.0 – 10.0 mi", speed: "7.0 – 7.4 mph", hr: "< 136 bpm cap", note: "Cap strictly under 136 bpm; dial speed down if HR hits 135" }
-          ]
-        },
-        calis: {
-          title: "Passive Recovery",
-          reps: 0,
-          notes: "Full upper body rest after long run",
-          exercises: [
-            { name: "Zero Upper-Body Stress", volume: "0 reps", cue: "Full recovery for upper body" },
-            { name: "Post-Run Protocol", volume: "Nutrition & Hydration", cue: "Electrolytes, carbohydrate replenishment, lower-leg flushing" }
-          ]
-        }
-      },
-      {
-        day: "Sunday",
-        run: {
-          title: "Aerobic Recovery Flush",
-          dist: 6.0,
-          incline: "Setting 1 (1.0%)",
-          speed: "5.8 – 6.4 mph",
-          hr: "< 125 bpm (Z1/Z2)",
-          cues: "Strict active recovery; clear cardiac stress",
-          hrRule: "Strict Recovery Floor: Under 125 bpm at all times. Zero ego on pace. If the belt feels slow, let it be slow—this is active circulatory flushing while rebuilding.",
-          segments: [
-            { split: "0.0 – 1.0 mi", speed: "5.8 mph", hr: "< 120 bpm", note: "Ultra-easy roll; shake out calves and hip flexors" },
-            { split: "1.0 – 5.0 mi", speed: "6.0 – 6.2 mph", hr: "120 – 125 bpm", note: "Cap strictly under 125 bpm; conversational recovery" },
-            { split: "5.0 – 6.0 mi", speed: "5.6 – 5.8 mph", hr: "< 120 bpm", note: "Glide to complete 46.5 weekly miles without cardiac strain" }
-          ]
-        },
-        calis: {
-          title: "Full Rest Day",
-          reps: 0,
-          notes: "Zero calisthenics stress",
-          exercises: [
-            { name: "Full Rest Day", volume: "0 push-ups / 0 core", cue: "Complete recovery ahead of next week's microcycle restart" }
-          ]
-        }
-      }
-    ];
-
-    let currentWeekOffset = 0;
-    let appState = {
-      schemaVersion: WORKOUTS_SCHEMA_VERSION,
-      customPlans: {},
-      logs: {}
-    };
-
-    function init() {
-      const saved = localStorage.getItem("sammy_training_tracker_state");
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          appState = Object.assign(appState, parsed);
-          // Upgrade schema to load new week plan & clear old streak variables
-          if (!appState.schemaVersion || appState.schemaVersion < WORKOUTS_SCHEMA_VERSION) {
-            appState.customPlans = {};
-            delete appState.baseStreakDays;
-            delete appState.streakStartDate;
-            appState.schemaVersion = WORKOUTS_SCHEMA_VERSION;
-            saveState();
-          }
-        } catch (e) {
-          console.error(e);
-        }
-      }
-      render();
-    }
-
-    function saveState() {
-      localStorage.setItem("sammy_training_tracker_state", JSON.stringify(appState));
-    }
-
-    function getMonday(d) {
-      d = new Date(d);
-      const day = d.getDay();
-      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
-      d.setDate(diff);
-      d.setHours(0,0,0,0);
-      return d;
-    }
-
-    function getWeekKey(offset) {
-      const now = new Date();
-      const monday = getMonday(now);
-      monday.setDate(monday.getDate() + (offset * 7));
-      return monday.toISOString().split("T")[0];
-    }
-
-    function shiftWeek(dir) { currentWeekOffset += dir; render(); }
-    function jumpToCurrentWeek() { currentWeekOffset = 0; render(); }
-
-    function getWeekData(weekKey) {
-      if (!appState.customPlans[weekKey]) {
-        appState.customPlans[weekKey] = JSON.parse(JSON.stringify(DEFAULT_TEMPLATE));
-      } else {
-        appState.customPlans[weekKey].forEach((dayItem, idx) => {
-          if (!dayItem.run.segments || !dayItem.calis.exercises) {
-            dayItem.run = JSON.parse(JSON.stringify(DEFAULT_TEMPLATE[idx].run));
-            dayItem.calis = JSON.parse(JSON.stringify(DEFAULT_TEMPLATE[idx].calis));
-          }
-        });
-      }
-
-      if (!appState.logs[weekKey]) {
-        appState.logs[weekKey] = [
-          { runDone: false, calisDone: false },
-          { runDone: false, calisDone: false },
-          { runDone: false, calisDone: false },
-          { runDone: false, calisDone: false },
-          { runDone: false, calisDone: false },
-          { runDone: false, calisDone: false },
-          { runDone: false, calisDone: false }
-        ];
-      }
-      return { plan: appState.customPlans[weekKey], logs: appState.logs[weekKey] };
-    }
-
-    function toggleDetails(idx) {
-      const el = document.getElementById("details-" + idx);
-      const btn = document.getElementById("btn-toggle-" + idx);
-      if (!el) return;
-      const isOpen = el.classList.contains("open");
-      if (isOpen) {
-        el.classList.remove("open");
-        btn.innerHTML = "▼ View Workout Protocol";
-      } else {
-        el.classList.add("open");
-        btn.innerHTML = "▲ Hide Workout Protocol";
-      }
-    }
-
-    function renderTodayHud(todayPlan, todayLog, dayIdx) {
-      const hudContainer = document.getElementById("todayHudSection");
-      if (currentWeekOffset !== 0) {
-        hudContainer.innerHTML = "";
-        return;
-      }
-
-      let segmentsHtml = "";
-      todayPlan.run.segments.forEach(s => {
-        segmentsHtml += `
-          <tr>
-            <td style="font-weight:700; white-space:nowrap; color:#fff;">${s.split}</td>
-            <td style="font-family:var(--font-mono); color:#38bdf8;">${s.speed}</td>
-            <td style="font-family:var(--font-mono); font-weight:700; color:#fdba74;">${s.hr}</td>
-            <td style="color:var(--text-muted);">${s.note}</td>
-          </tr>
-        `;
-      });
-
-      let exercisesHtml = "";
-      todayPlan.calis.exercises.forEach(ex => {
-        exercisesHtml += `
-          <div class="exercise-row">
-            <div class="exercise-row-head">
-              <span class="exercise-name">${ex.name}</span>
-              <span class="exercise-reps">${ex.volume}</span>
-            </div>
-            <div class="exercise-cue">${ex.cue}</div>
-          </div>
-        `;
-      });
-
-      hudContainer.innerHTML = `
-        <div class="today-hud">
-          <div class="hud-header">
-            <div>
-              <div class="hud-title-badge">⚡ Today's Prescription &amp; Exercises</div>
-              <div class="hud-day-name" style="margin-top:4px;">${todayPlan.day}'s Active Protocol</div>
-            </div>
-            <div style="text-align:right;">
-              <button class="btn-icon" onclick="copyStravaTable(${dayIdx})">📋 Strava Markdown</button>
-            </div>
-          </div>
-
-          <div class="hud-grid">
-            <!-- Treadmill Protocol Panel -->
-            <div class="hud-panel">
-              <div>
-                <div class="hud-panel-title run">
-                  <span>🏃‍♂️ ${todayPlan.run.title}</span>
-                  <span style="font-family:var(--font-mono); font-size:1rem; color:#fff;">${todayPlan.run.dist} mi</span>
-                </div>
-                <div class="hud-run-metrics">
-                  <span class="metric-pill">${todayPlan.run.incline}</span>
-                  <span class="metric-pill">${todayPlan.run.speed}</span>
-                  <span class="metric-pill hr">♥ ${todayPlan.run.hr}</span>
-                </div>
-                <div class="hr-callout-box">
-                  <strong>HR Focus:</strong> ${todayPlan.run.hrRule}
-                </div>
-                <table class="run-segments-compact">
-                  <thead>
-                    <tr>
-                      <th>Segment</th>
-                      <th>Speed</th>
-                      <th>Target HR</th>
-                      <th>Focus</th>
-                    </tr>
-                  </thead>
-                  <tbody>${segmentsHtml}</tbody>
-                </table>
-              </div>
-              <div class="check-action" onclick="toggleCheck(${dayIdx}, 'run')" style="margin-top:10px;">
-                <div class="custom-checkbox ${todayLog.runDone ? 'checked' : ''}">
-                  ${todayLog.runDone ? '✓' : ''}
-                </div>
-                <span class="check-label" style="font-size:0.85rem;">${todayLog.runDone ? 'Run Complete' : 'Mark Run Complete (' + todayPlan.run.dist + ' mi)'}</span>
-              </div>
-            </div>
-
-            <!-- Calisthenics & Strength Exercises Panel -->
-            <div class="hud-panel">
-              <div>
-                <div class="hud-panel-title calis">
-                  <span>💪 ${todayPlan.calis.title}</span>
-                  <span style="font-family:var(--font-mono); font-size:0.85rem; color:#fff;">${todayPlan.calis.reps > 0 ? todayPlan.calis.reps + ' reps' : 'Mobility'}</span>
-                </div>
-                <div style="font-size:0.75rem; color:var(--text-muted); margin: 4px 0 10px 0;">
-                  ${todayPlan.calis.notes}
-                </div>
-                <div class="exercise-item-list">
-                  ${exercisesHtml}
-                </div>
-              </div>
-              <div class="check-action" onclick="toggleCheck(${dayIdx}, 'calis')" style="margin-top:10px;">
-                <div class="custom-checkbox ${todayLog.calisDone ? 'checked' : ''}">
-                  ${todayLog.calisDone ? '✓' : ''}
-                </div>
-                <span class="check-label" style="font-size:0.85rem;">${todayLog.calisDone ? 'Exercises Complete' : 'Mark Exercises Complete'}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function render() {
-      const weekKey = getWeekKey(currentWeekOffset);
-      const mondayDate = new Date(weekKey + "T00:00:00");
-      const sundayDate = new Date(mondayDate);
-      sundayDate.setDate(sundayDate.getDate() + 6);
-
-      const options = { month: "short", day: "numeric" };
-      document.getElementById("weekRangeLabel").textContent = 
-        "Week of " + mondayDate.toLocaleDateString(undefined, options) + " – " + sundayDate.toLocaleDateString(undefined, options) + ", " + sundayDate.getFullYear();
-      document.getElementById("weekSubLabel").textContent = currentWeekOffset === 0 ? "Current Microcycle" : (currentWeekOffset > 0 ? (currentWeekOffset + " Weeks Ahead") : (Math.abs(currentWeekOffset) + " Weeks Ago"));
-
-      const { plan, logs } = getWeekData(weekKey);
-
-      let totalPlannedMiles = 0;
-      let totalCompletedMiles = 0;
-      let runsCompleted = 0;
-      let calisCompleted = 0;
-
-      plan.forEach((item, idx) => {
-        const d = Number(item.run.dist) || 0;
-        totalPlannedMiles += d;
-        if (logs[idx].runDone) {
-          totalCompletedMiles += d;
-          runsCompleted++;
-        }
-        if (logs[idx].calisDone) {
-          calisCompleted++;
-        }
-      });
-
-      document.getElementById("statWeeklyMileage").textContent = totalCompletedMiles.toFixed(1) + " / " + totalPlannedMiles.toFixed(1);
-      document.getElementById("statRunsCompleted").textContent = runsCompleted + " / 7";
-      document.getElementById("statCalisCompleted").textContent = calisCompleted + " / 7";
-
-      const today = new Date();
-      today.setHours(0,0,0,0);
-      const currentDayIdx = (today.getDay() + 6) % 7; // 0 = Monday
-
-      // Update banner text
-      if (currentWeekOffset === 0) {
-        const todayPlan = plan[currentDayIdx];
-        const todayLog = logs[currentDayIdx];
-        document.getElementById("todayBannerFocus").textContent = todayPlan.day + ": " + todayPlan.run.title + " (" + todayPlan.run.dist + " mi)";
-        document.getElementById("todayBannerSub").textContent = todayLog.runDone ? "✓ Run completed for today. Solid work!" : "Pending: " + todayPlan.run.dist + " mi at " + todayPlan.run.hr + " target.";
-        renderTodayHud(todayPlan, todayLog, currentDayIdx);
-      } else {
-        document.getElementById("todayBannerFocus").textContent = "Microcycle Week " + weekKey;
-        document.getElementById("todayBannerSub").textContent = "Browsing scheduled targets.";
-        document.getElementById("todayHudSection").innerHTML = "";
-      }
-
-      // Render Days List
-      const daysContainer = document.getElementById("daysList");
-      daysContainer.innerHTML = "";
-
-      plan.forEach((item, idx) => {
-        const dayDate = new Date(mondayDate);
-        dayDate.setDate(dayDate.getDate() + idx);
-        const isToday = currentWeekOffset === 0 && idx === currentDayIdx;
-        const log = logs[idx];
-        const isDone = log.runDone && (item.calis.reps === 0 || log.calisDone);
-
-        let segmentsHtml = "";
-        item.run.segments.forEach(s => {
-          segmentsHtml += `
-            <tr>
-              <td style="font-weight:700; white-space:nowrap; color:#fff;">${s.split}</td>
-              <td style="font-family:var(--font-mono); color:#38bdf8;">${s.speed}</td>
-              <td style="font-family:var(--font-mono); font-weight:700; color:#fdba74;">${s.hr}</td>
-              <td style="color:var(--text-muted);">${s.note}</td>
-            </tr>
-          `;
-        });
-
-        let exercisesHtml = "";
-        item.calis.exercises.forEach(ex => {
-          exercisesHtml += `
-            <div class="exercise-row">
-              <div class="exercise-row-head">
-                <span class="exercise-name">${ex.name}</span>
-                <span class="exercise-reps">${ex.volume}</span>
-              </div>
-              <div class="exercise-cue">${ex.cue}</div>
-            </div>
-          `;
-        });
-
-        const card = document.createElement("div");
-        card.className = "day-card " + (isToday ? "today" : "") + " " + (isDone ? "day-completed" : "");
-
-        card.innerHTML = `
-          <div class="day-header">
-            <div class="day-title-wrap">
-              <span class="day-name">${item.day}</span>
-              <span class="day-date">${dayDate.toLocaleDateString(undefined, { month: "numeric", day: "numeric" })}</span>
-              ${isToday ? '<span class="today-tag" style="background:var(--primary-glow);color:var(--primary);padding:2px 7px;border-radius:999px;font-size:0.68rem;font-weight:700;">Today</span>' : ''}
-            </div>
-            <span style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);">${item.run.dist} mi</span>
-          </div>
-
-          <div class="day-body">
-            <!-- Run Box -->
-            <div class="workout-box">
-              <div>
-                <div class="box-header">
-                  <span class="box-type">Treadmill Run</span>
-                  <span class="metric-pill hr">♥ ${item.run.hr}</span>
-                </div>
-                <div class="box-title">${item.run.title}</div>
-                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
-                  ${item.run.speed} &bull; ${item.run.incline}
-                </div>
-              </div>
-              <div class="check-action" onclick="toggleCheck(${idx}, 'run')">
-                <div class="custom-checkbox ${log.runDone ? 'checked' : ''}">
-                  ${log.runDone ? '✓' : ''}
-                </div>
-                <span class="check-label">${log.runDone ? 'Run Logged' : 'Mark Run Complete'}</span>
-              </div>
-            </div>
-
-            <!-- Calisthenics Box -->
-            <div class="workout-box">
-              <div>
-                <div class="box-header">
-                  <span class="box-type calis">Calisthenics &amp; Mobility</span>
-                  <span style="font-weight:700; font-family:var(--font-mono); font-size:0.75rem;">${item.calis.reps > 0 ? item.calis.reps + ' reps' : 'Rest'}</span>
-                </div>
-                <div class="box-title">${item.calis.title}</div>
-                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
-                  ${item.calis.notes}
-                </div>
-              </div>
-              <div class="check-action" onclick="toggleCheck(${idx}, 'calis')">
-                <div class="custom-checkbox ${log.calisDone ? 'checked' : ''}">
-                  ${log.calisDone ? '✓' : ''}
-                </div>
-                <span class="check-label">${log.calisDone ? 'Exercises Done' : (item.calis.reps === 0 ? 'Acknowledge Recovery' : 'Mark Push-Ups Done')}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Functional Detailed Exercise Protocol Drawer -->
-          <div class="day-details" id="details-${idx}">
-            <div class="protocol-card">
-              <div class="protocol-title run">
-                <span>🏃‍♂️</span> Treadmill Segments &amp; Heart Rate Targets
-              </div>
-              <div class="hr-callout-box">
-                <strong>HR Directive:</strong> ${item.run.hrRule}
-              </div>
-              <table class="run-segments-compact">
-                <thead>
-                  <tr>
-                    <th>Segment</th>
-                    <th>Speed</th>
-                    <th>Target HR</th>
-                    <th>Focus</th>
-                  </tr>
-                </thead>
-                <tbody>${segmentsHtml}</tbody>
-              </table>
-              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">
-                <strong>Deck Cues:</strong> ${item.run.cues}
-              </div>
-            </div>
-
-            <div class="protocol-card">
-              <div class="protocol-title calis">
-                <span>💪</span> Prescribed Exercises &amp; Form Check
-              </div>
-              <div class="exercise-item-list">
-                ${exercisesHtml}
-              </div>
-            </div>
-          </div>
-
-          <div class="day-footer">
-            <button class="btn-link btn-toggle-details" id="btn-toggle-${idx}" onclick="toggleDetails(${idx})">▼ View Workout Protocol</button>
-            <button class="btn-link" onclick="copyStravaTable(${idx})">📋 Strava Markdown</button>
-          </div>
-        `;
-        daysContainer.appendChild(card);
-      });
-    }
-
-    function toggleCheck(idx, type) {
-      const weekKey = getWeekKey(currentWeekOffset);
-      const { logs } = getWeekData(weekKey);
-      if (type === "run") {
-        logs[idx].runDone = !logs[idx].runDone;
-      } else {
-        logs[idx].calisDone = !logs[idx].calisDone;
-      }
-      saveState();
-      render();
-    }
-
-    function copyStravaTable(dayIdx) {
-      const weekKey = getWeekKey(currentWeekOffset);
-      const { plan } = getWeekData(weekKey);
-      const item = plan[dayIdx];
-
-      const text = "| Workout | " + item.run.title + " |
-| Distance | " + item.run.dist + " mi |
-| Incline | " + item.run.incline + " |
-| Speed/Pace | " + item.run.speed + " |
-| Target HR | " + item.run.hr + " |
-| Focus Cues | " + item.run.cues + " |";
-
-      navigator.clipboard.writeText(text).then(() => {
-        alert("Copied Strava Markdown table for " + item.day + "!");
-      });
-    }
-
-    function exportBackup() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
-      const downloadAnchor = document.createElement("a");
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", "training_tracker_backup_" + new Date().toISOString().split("T")[0] + ".json");
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
-    }
-
-    function importBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (parsed && typeof parsed === "object") {
-            appState = Object.assign(appState, parsed);
-            saveState();
-            render();
-            alert("Backup successfully restored!");
-          }
-        } catch (err) {
-          alert("Invalid backup file.");
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    window.onload = init;
-  </script>
-</body>
-</html>
+            { name: "Ascending Rungs (2, 4, 6 r
